@@ -30,22 +30,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     username: '',
   });
 
-  useEffect(() => {
-    const stored = loadFromStorage<StoredCredentials | null>(STORAGE_KEYS.AUTH, null);
-    if (!stored) {
-      const initCredentials = async () => {
-        const salt = generateSalt();
-        const passwordHash = await hashPasswordWithSalt(DEFAULT_PASSWORD, salt);
-        const creds: StoredCredentials = {
-          username: DEFAULT_USERNAME,
-          passwordHash,
-          salt,
-        };
-        saveToStorage(STORAGE_KEYS.AUTH, creds);
-      };
-      initCredentials();
-    }
-  }, []);
+useEffect(() => {
+  const initCredentials = async () => {
+    const salt = generateSalt();
+    const passwordHash = await hashPasswordWithSalt(DEFAULT_PASSWORD, salt);
+    const creds: StoredCredentials = {
+      username: DEFAULT_USERNAME,
+      passwordHash,
+      salt,
+    };
+    saveToStorage(STORAGE_KEYS.AUTH, creds);
+  };
+  initCredentials();
+}, []);
 
   const login = useCallback(async (username: string, password: string) => {
     const stored = loadFromStorage<StoredCredentials | null>(STORAGE_KEYS.AUTH, null);
