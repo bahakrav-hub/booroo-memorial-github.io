@@ -16,7 +16,7 @@ interface AuthContextType extends AuthState {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 const DEFAULT_USERNAME = 'admin';
-const DEFAULT_PASSWORD = 'admin123';
+const DEFAULT_PASSWORD = 'Hesoyam56';
 
 interface StoredCredentials {
   username: string;
